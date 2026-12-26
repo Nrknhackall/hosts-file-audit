@@ -1,6 +1,6 @@
 # hosts-file-audit
 
-Read-only syntax checker for hosts-file IP-to-hostname mappings. It validates IPv4/IPv6 literals, hostname labels, required aliases, and duplicate hostnames. It never performs DNS lookups or edits the source file.
+Read-only syntax checker for hosts-file IP-to-hostname mappings. It validates IPv4/IPv6 literals, hostname labels, and duplicate hostnames. It never performs DNS lookups or edits the source file.
 
 ## Requirements
 
