@@ -22,6 +22,10 @@ class HostsAuditTests(unittest.TestCase):
     def test_invalid_hostname(self):
         self.assertTrue(any("invalid hostname" in item for item in audit("192.0.2.1 bad_name.example\n")))
 
+    def test_only_one_terminal_root_dot_is_allowed(self):
+        self.assertEqual(audit("192.0.2.1 app.example.\n"), [])
+        self.assertTrue(any("invalid hostname: app.example.." in item for item in audit("192.0.2.1 app.example..\n")))
+
     def test_blank_comments(self):
         self.assertEqual(audit("# sample\n\n  # another\n"), [])
 
