@@ -28,7 +28,7 @@ def audit(text: str) -> list[str]:
             findings.append(f"line {line_no}: invalid IP address: {fields[0]}")
             continue
         for hostname in fields[1:]:
-            name = hostname.rstrip(".")
+            name = hostname[:-1] if hostname.endswith(".") else hostname
             labels = name.split(".")
             if not name or len(name) > 253 or any(not HOST_LABEL.fullmatch(label) for label in labels):
                 findings.append(f"line {line_no}: invalid hostname: {hostname}")
