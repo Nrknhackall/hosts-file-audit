@@ -29,6 +29,17 @@ class HostsAuditTests(unittest.TestCase):
     def test_blank_comments(self):
         self.assertEqual(audit("# sample\n\n  # another\n"), [])
 
+    def test_utf8_bom_before_first_address(self):
+        self.assertEqual(audit("\ufeff127.0.0.1 localhost\n::1 localhost6\n"), [])
+
+    def test_cli_reads_utf8_bom_prefixed_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "hosts"
+            path.write_text("\ufeff127.0.0.1 localhost\n", encoding="utf-8")
+            with patch("sys.stdout") as output:
+                self.assertEqual(main([str(path)]), 0)
+                self.assertIn("OK:", "".join(call.args[0] for call in output.write.call_args_list))
+
     def test_cli_json_and_missing_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "hosts"
