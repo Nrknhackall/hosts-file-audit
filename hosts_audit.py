@@ -12,6 +12,8 @@ HOST_LABEL = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$")
 
 
 def audit(text: str) -> list[str]:
+    if text.startswith("\ufeff"):
+        text = text[1:]
     findings: list[str] = []
     seen: dict[str, int] = {}
     for line_no, raw in enumerate(text.splitlines(), start=1):
